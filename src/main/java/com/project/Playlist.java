@@ -3,7 +3,7 @@ package com.project;
 import java.time.LocalDate;
 import java.util.List;
 
-public class playlist{
+public class Playlist{
     List<Brano> listaBrani;
     String nome;
     String descrizione;

@@ -3,7 +3,7 @@ package com.project;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Brano{
+public class Album{
 
     ArrayList<Brano> listaBrani;
     String titolo;

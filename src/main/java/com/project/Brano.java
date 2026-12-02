@@ -3,7 +3,7 @@ package com.project;
 import java.time.Duration;
 import java.util.LinkedList;
 
-public class brano{
+public class Brano{
     String fileAudio;
     String titolo;
     Duration durataSec;
