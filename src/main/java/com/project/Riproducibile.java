@@ -1,3 +1,8 @@
 package com.project;
 
-interface Riproducibile{}
+import java.util.List;
+
+interface Riproducibile{
+    public int getDurata();
+    public List<Brano> getBrani();
+}

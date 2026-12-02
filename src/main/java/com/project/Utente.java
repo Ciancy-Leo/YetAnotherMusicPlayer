@@ -11,6 +11,10 @@ public class Utente{
     List<Playlist> playlist;
     //da mettere enumSet preferenze
 
-    public void aggiungiPlaylist(Playlist playlist){}
-    public rimuoviPlaylist(Playlist playlist){}
+    public void aggiungiPlaylist(Playlist playlist){
+        this.playlist.add(playlist);
+    }
+    public void rimuoviPlaylist(Playlist playlist){
+        this.playlist.remove(playlist);
+    }
 }

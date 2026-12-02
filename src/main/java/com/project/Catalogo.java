@@ -3,11 +3,16 @@ package com.project;
 import java.util.List;
 import java.util.Map;
 
-public class Catalogo extends Ricercabile{
-    Map<String, Id> elementi;
+public class Catalogo<T extends Ricercabile>
+{
+    Map<String,T> elementi;
 
-    public void add(e T){}
-    public void  remove(String id){}
+    public void add(T elemento){
+        this.elementi.put(elemento.getId(), elemento);
+    }
+    public void  remove(String id){
+        this.elementi.remove(id);
+    }
     public List<T> trova(String id){}
     public List<T> cerca(String testo){}
     public List<T> tutti(){}

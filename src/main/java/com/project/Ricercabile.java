@@ -1,3 +1,5 @@
 package com.project;
 
-interface ricercabile{}
+interface Ricercabile{
+    public String getId();
+}

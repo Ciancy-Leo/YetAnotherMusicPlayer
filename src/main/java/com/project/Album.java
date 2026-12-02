@@ -2,8 +2,9 @@ package com.project;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
-public class Album{
+public class Album extends ClasseRicercabile implements Riproducibile{
 
     ArrayList<Brano> listaBrani;
     String titolo;
@@ -14,7 +15,25 @@ public class Album{
     */
    List<Brano> brani;
 
-   public void aggiungiBrano(Brano brano){}
-   public void rimuoviBrano(Brano brano){}
-   public int getDurataTotale(){}
+   public void aggiungiBrano(Brano brano){
+    this.brani.add(brano);
+   }
+   public void rimuoviBrano(Brano brano){
+    this.brani.remove(brano);
+   }
+   @Override 
+   public int getDurata(){
+    int durataTot = 0;
+    for(Brano brano :brani){
+        durataTot += brano.getDurata();
+    }
+    return durataTot;
+   }
+   @Override 
+   public List<Brano> getBrani(){
+    return this.brani;
+   }
+   public String getId(){
+    return UUID.randomUUID().toString();
+   }
 }
