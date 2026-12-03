@@ -32,7 +32,7 @@ public class PlayerServiceImpl implements PlayerService{
     public void toggleRepeat() {
 
     }
-    /*public statoPlayer getStato() {
+    public statoPlayer getStato() {
     
-    }*/
+    }
 }
