@@ -10,4 +10,11 @@ public class Gruppo extends Artista{
     public String getId(){
         return UUID.randomUUID().toString();
     }
+    public void aggiungiComponente(Solista solista){
+        this.listaArtisti.add(solista);
+    }
+    public void rimuoviComponente(Solista solista){
+        this.listaArtisti.remove(solista);
+    }
+    
 }

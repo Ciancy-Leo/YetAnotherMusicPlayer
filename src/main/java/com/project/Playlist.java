@@ -17,9 +17,7 @@ public class Playlist extends ClasseRicercabile implements Riproducibile{
     public void rimuoviBrano(Brano brano){
         this.listaBrani.remove(brano);
     }
-    public void moveBrano(int index){
-
-    }
+    //public void moveBrano(int index){}
     @Override 
     public int getDurata(){
         int durataTot = 0;
@@ -34,5 +32,8 @@ public class Playlist extends ClasseRicercabile implements Riproducibile{
     }
     public String getId(){
         return UUID.randomUUID().toString();
+    }
+    public boolean isVuota(){
+        return this.listaBrani.isEmpty();
     }
 }

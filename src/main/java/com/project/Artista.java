@@ -7,4 +7,19 @@ abstract class Artista extends ClasseRicercabile{
     String biografia;
     GenereMusicale generePrincipale;
     List<Album> discografia;
+
+    public void aggiungiAlbum(Album a){
+        this.discografia.add(a);
+    }
+    public void rimuoviAlbum(Album a){
+        this.discografia.remove(a);
+    }
+    public int getNumeroBrani(){
+        int numeroBrani = 0;
+        for(Album a : discografia){
+            numeroBrani += a.getBrani().size();
+        }
+        return numeroBrani;
+    }
+    
 }
