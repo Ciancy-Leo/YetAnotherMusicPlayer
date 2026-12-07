@@ -8,6 +8,14 @@ abstract class Artista extends ClasseRicercabile{
     GenereMusicale generePrincipale;
     List<Album> discografia;
 
+    public void artista(String nomeArte, String biografia, GenereMusicale generePrincipale){
+        this.nomeArte = nomeArte;
+        this.biografia = biografia;
+        this.generePrincipale = generePrincipale;
+    }
+    public String getNomeArte(){
+        return this.nomeArte;
+    }
     public void aggiungiAlbum(Album a){
         this.discografia.add(a);
     }

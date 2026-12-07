@@ -1,6 +1,7 @@
 package com.project;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -11,6 +12,26 @@ public class Playlist extends ClasseRicercabile implements Riproducibile{
     LocalDate dataCreazione;
     Utente utente;
 
+    public void playlist (String nome, String descrizione, LocalDate dataCreazione, Utente utente){
+        this.nome = nome;
+        this.descrizione = descrizione;
+        this.dataCreazione = dataCreazione;
+        this.utente = utente;
+        this.listaBrani = new ArrayList<Brano>();
+    }
+    public void playlist (String nome, String descrizione, LocalDate dataCreazione, Utente utente, Brano... brani){
+        this.nome = nome;
+        this.descrizione = descrizione;
+        this.dataCreazione = dataCreazione;
+        this.utente = utente;
+        this.listaBrani = new ArrayList<Brano>();
+        for(Brano brano : brani){
+            this.listaBrani.add(brano);
+        }
+    }
+    public String getNome(){
+        return this.nome;
+    }
     public void aggiungiBrano(Brano brano){
         this.listaBrani.add(brano);
     }

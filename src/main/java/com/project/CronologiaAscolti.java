@@ -6,6 +6,9 @@ import java.util.List;
 public class CronologiaAscolti {
     List<VoceCronologia> voci;
 
+    public void cronologiaAscolti(List<VoceCronologia> voci){
+        this.voci = voci;
+    }//per niente sicuro da ricontrollare.
     public void registra (Brano b, int secondi){
         VoceCronologia nuovaVoce = new VoceCronologia();
         nuovaVoce.brano = b;
