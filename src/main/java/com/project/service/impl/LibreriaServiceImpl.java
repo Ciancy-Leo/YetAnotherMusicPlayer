@@ -15,15 +15,25 @@ public class LibreriaServiceImpl implements LibreriaService{
 
     public void addArtista(Artista artista) {
             try (FileWriter writer = new FileWriter(jacksonArtisti, true)) {
-          	    writer.write(convertToJSON(artista));
+                try {
+                    String artistaJson = ow.writeValueAsString(artista);
+                } catch (JsonProcessingException e) {
+                    e.printStackTrace();
+          	    writer.write(convertToJSON(artistaJson));
 		}
         catch(Exception ArtistaAlreadyExistsException) {
 
         }
     }
+    }
     public void addAlbum(Album album) {
         try (FileWriter writer = new FileWriter(jacksonAlbum, true)) {
-          	    writer.write(convertToJSON(album));
+          	try {
+                String artistaJson = ow.writeValueAsString(artista);
+                } catch (JsonProcessingException e) {
+                    e.printStackTrace();
+          	    writer.write(convertToJSON(artistaJson));
+		    }
         }
         catch(Exception AlbumAlreadyExistsException) {
 
@@ -32,8 +42,12 @@ public class LibreriaServiceImpl implements LibreriaService{
     public void addBrano(Brano brano) {
         // Gestione di /resources/CoverAlbum e /resources/Musica gestiti all'interno di brano stesso
         try (FileWriter writer = new FileWriter(jacksonBrani, true)) {
-          	    writer.write(convertToJSON(brano));
-            
+          	try {
+                String artistaJson = ow.writeValueAsString(artista);
+                } catch (JsonProcessingException e) {
+                    e.printStackTrace();
+          	    writer.write(convertToJSON(artistaJson));
+		    }
         }
         catch(Exception BranoAlreadyExistsException) {
 
@@ -58,7 +72,7 @@ public class LibreriaServiceImpl implements LibreriaService{
 
                     //in teoria così facendo rimuovo dal file tutte le cose che vengono scritte come json e poi lo sovrascrivo, gli altri dovrebbero essere uguali solo che al posto di nomeArte e altre variabili ci vanno le variabili esplicite dell'oggetto
                     
-                    //Allo così come stanno dovrebbero funzionare tutti e 3, la classe JSONUtils in questo momento sembra abbastanza superflua di conseguenza probabilmente è da rimuovere e implementare il metodo utilizzato all'interno delle classi sopra direttamente
+                    //Allo così come stanno dovrebbero funzionare tutti e 3
                 }
 
             }
@@ -96,10 +110,10 @@ public class LibreriaServiceImpl implements LibreriaService{
     }
     public void removeBrano(Brano brano) {
         try {
-            Iterator it = mapper.readValues(new File("jacksonBrano.json"), brano.class);
+            Iterator it = mapper.readValues(new File("jacksonBrano.json"), Brano.class);
             while(it.hasNext()) {
                 ObjectMapper mapper = new ObjectMapper();
-                Brano branoConf = mapper.readValue(newFile("jacksonBrano.json"), brano.class);
+                Brano branoConf = mapper.readValue(newFile("jacksonBrano.json"), Brano.class);
                 if(branoConf.equals(brano)) {
 
                     JsonNode node = mapper.readTree(new File("jacksonBrano.json"));
