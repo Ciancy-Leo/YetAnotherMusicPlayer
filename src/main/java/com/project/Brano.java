@@ -14,6 +14,17 @@ public class Brano extends ClasseRicercabile implements Riproducibile{
     Integer numeroAscolti;
     LinkedList<Artista> artisti;
 
+    public Brano(String titolo, Duration durataSec, String testo, GenereMusicale genere, Artista... artisti) {
+        this.titolo = titolo;
+        this.durataSec = durataSec;
+        this.testo = testo;
+        this.genere = genere;
+        this.numeroAscolti = 0;
+        this.artisti = new LinkedList<Artista>();
+        for (Artista artista : artisti) {
+            this.artisti.add(artista);
+        }
+    }
     public String getTitolo(){
         return this.titolo;
     }

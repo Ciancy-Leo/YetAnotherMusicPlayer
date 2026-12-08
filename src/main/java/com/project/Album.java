@@ -15,6 +15,14 @@ public class Album extends ClasseRicercabile implements Riproducibile{
     */
    List<Brano> brani;
 
+   public Album(String titolo, Integer annoPublicazione, Brano... brani){
+    this.titolo = titolo;
+    this.annoPublicazione = annoPublicazione;
+    this.brani = new ArrayList<Brano>();
+    for(Brano brano : brani){
+        this.brani.add(brano);
+    }
+   }
    public void aggiungiBrano(Brano brano){
     this.brani.add(brano);
    }

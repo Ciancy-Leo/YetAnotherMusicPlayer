@@ -7,6 +7,11 @@ public class VoceCronologia {
     LocalDateTime istante;
     int secondiAscoltati;
 
+    public void voceCronologia(Brano brano, LocalDateTime istante, int secondiAscoltati){
+        this.brano = brano;
+        this.istante = istante;
+        this.secondiAscoltati = secondiAscoltati;
+    }
     public Brano getBrano(){
         return this.brano;
     }
