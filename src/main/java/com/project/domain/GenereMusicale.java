@@ -1,4 +1,4 @@
-package com.project;
+package com.project.domain;
 
 //da rivedere posizionamento di GenereMusicale.java
 public class GenereMusicale{

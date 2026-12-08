@@ -1,4 +1,4 @@
-package com.project;
+package com.project.domain;
 
 public class Libreria{
     Catalogo<Artista> artisti;

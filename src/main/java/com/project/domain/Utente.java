@@ -1,4 +1,4 @@
-package com.project;
+package com.project.domain;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -20,10 +20,13 @@ public class Utente{
         this.email = email;
         this.dataNascita = dataNascita;
     }
-    public void aggiungiPlaylist(Playlist playlist){
+    public Utente getUtente() {
+        return this.utente();
+    }
+    public void aggiungiPlaylist(Playlist playlist) {
         this.playlist.add(playlist);
     }
-    public void rimuoviPlaylist(Playlist playlist){
+    public void rimuoviPlaylist(Playlist playlist) {
         this.playlist.remove(playlist);
     }
     public int getEta(){

@@ -1,4 +1,4 @@
-package com.project;
+package com.project.domain;
 
 import java.util.LinkedList;
 import java.util.List;

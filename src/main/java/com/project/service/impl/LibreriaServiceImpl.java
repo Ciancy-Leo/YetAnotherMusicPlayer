@@ -11,8 +11,6 @@ import com.project.service.LibreriaService;
 
 public class LibreriaServiceImpl implements LibreriaService{
 
-    //per quanto riguarda l'utilizzo di jackson ho separato i metodi per convertire json | oggetto e oggetto | json nella classe JSONUtils.java per avere un codice più pulito
-
     public void addArtista(Artista artista) {
             try (FileWriter writer = new FileWriter(jacksonArtisti, true)) {
                 try {
