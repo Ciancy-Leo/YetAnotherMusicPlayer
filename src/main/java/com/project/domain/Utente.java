@@ -38,12 +38,7 @@ public class Utente{
     public void aggiungiPreferenza(GenereMusicale genere){
         this.preferenze.put(genere, this.preferenze.getOrDefault(genere, 0) + 1);
     }
-    /*public GenereMusicale getPreferenzaPrincipale(){
-        return preferenze.entrySet()
-        .stream()
-        .max(Map.Entry.comparingByValue())
-        .map(Map.Entry::getKey)
-        .orElse(null);
-        Capire bene come e se implementare questa funzione, non sono sicuro che funzioni.
-    } */
+    public GenereMusicale getGenerePreferito(){
+        return this.preferenze.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+    }
 }

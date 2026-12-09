@@ -6,8 +6,8 @@ import java.util.List;
 public class CronologiaAscolti {
     List<VoceCronologia> voci;
 
-    public CronologiaAscolti(List<VoceCronologia> voci){
-        this.voci = voci;
+    public CronologiaAscolti(VoceCronologia voce){
+        this.voci = List.of(voce);
     }//per niente sicuro da ricontrollare.
     public void registra (Brano b, int secondi){
         VoceCronologia voce = new VoceCronologia(b, java.time.LocalDateTime.now(), secondi);
