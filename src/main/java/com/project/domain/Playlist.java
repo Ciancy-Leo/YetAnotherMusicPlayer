@@ -12,7 +12,7 @@ public class Playlist extends ClasseRicercabile implements Riproducibile{
     LocalDate dataCreazione;
     Utente utente;
 
-    public void playlist (String nome, String descrizione, LocalDate dataCreazione, Utente utente){
+    public Playlist (String nome, String descrizione, LocalDate dataCreazione, Utente utente){
         this.nome = nome;
         this.descrizione = descrizione;
         this.dataCreazione = dataCreazione;

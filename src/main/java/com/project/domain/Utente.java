@@ -14,14 +14,14 @@ public class Utente{
     Map<GenereMusicale , Integer> preferenze;
     CronologiaAscolti cronologia;
 
-    public void utente(String nome, String cognome, String email, LocalDate dataNascita){
+    public Utente(String nome, String cognome, String email, LocalDate dataNascita){
         this.nome = nome;
         this.cognome = cognome;
         this.email = email;
         this.dataNascita = dataNascita;
     }
     public Utente getUtente() {
-        return this.utente();
+        return this;
     }
     public void aggiungiPlaylist(Playlist playlist) {
         this.playlist.add(playlist);

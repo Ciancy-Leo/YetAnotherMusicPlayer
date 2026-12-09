@@ -7,13 +7,10 @@ public class Gruppo extends Artista{
     ArrayList<Solista> listaArtisti;
     Integer annoFondazione;
 
-    public void gruppo(String nomeArte, String biografia, GenereMusicale generePrincipale, Integer annoFondazione){
+    public Gruppo(String nomeArte, String biografia, GenereMusicale generePrincipale, Integer annoFondazione){
+        super(nomeArte, biografia, generePrincipale);
         this.annoFondazione = annoFondazione;
-        this.artista(nomeArte, biografia, generePrincipale);
-        this.listaArtisti = new ArrayList<Solista>();
-        for(Solista solista : listaArtisti){
-            this.listaArtisti.add(solista);
-        }
+        this.listaArtisti = new ArrayList<>();
     }
     public String getId(){
         return UUID.randomUUID().toString();
