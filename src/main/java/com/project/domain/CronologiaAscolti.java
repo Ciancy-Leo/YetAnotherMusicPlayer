@@ -6,15 +6,12 @@ import java.util.List;
 public class CronologiaAscolti {
     List<VoceCronologia> voci;
 
-    public void cronologiaAscolti(List<VoceCronologia> voci){
-        this.voci = voci;
+    public CronologiaAscolti(VoceCronologia voce){
+        this.voci = List.of(voce);
     }//per niente sicuro da ricontrollare.
     public void registra (Brano b, int secondi){
-        VoceCronologia nuovaVoce = new VoceCronologia();
-        nuovaVoce.brano = b;
-        nuovaVoce.istante = java.time.LocalDateTime.now();
-        nuovaVoce.secondiAscoltati = secondi;
-        this.voci.add(nuovaVoce);
+        VoceCronologia voce = new VoceCronologia(b, java.time.LocalDateTime.now(), secondi);
+        this.voci.add(voce);
     }
     public List<VoceCronologia>  getVoci(){
         return this.voci;
